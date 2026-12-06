@@ -53,6 +53,7 @@ This file covers day-to-day operation.
 | `docker compose up` fails with `env file ./backend/.env not found` | `.env` not created | `cp backend/.env.example backend/.env` |
 | 401 from the API | `API_KEYS` is set | Send the key, or unset `API_KEYS` for local use |
 | Provider 429 / model retired | Quota exhausted or model ID changed | Switch with `LLM_PROVIDER`, or set `FAST_MODEL` / `REASONING_MODEL` (see `docs/runbooks/llm-provider-errors.md`) |
+| `make verify` prints `TimeoutError: chaos: injected LLM timeout` tracebacks | Expected: the quality gate injects faults on purpose | Only the final `No regressions.` line and exit code 0 matter |
 | `pre-commit` errors on commit | Formatting | `make format` |
 | Python 3.13+ install errors | Untested | Use 3.11 or 3.12 |
 
