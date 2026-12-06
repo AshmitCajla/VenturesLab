@@ -88,6 +88,8 @@ make api        # API on :8000
 make ui         # UI on :8501
 ```
 
+Full fresh-clone instructions: [SETUP.md](SETUP.md). Operations and troubleshooting: [RUNBOOK.md](RUNBOOK.md).
+
 `make help` lists every task; [CONTRIBUTING.md](CONTRIBUTING.md) covers the workflow.
 
 Slack bot and Claude Desktop: [docs/slack-and-mcp.md](docs/slack-and-mcp.md).
@@ -106,7 +108,7 @@ A public deployment requires API keys (`API_KEYS`); analyses are rate limited pe
 ## Test and evaluate
 
 ```bash
-make lint test gate                         # what CI runs: lint, 79 offline tests, quality gate
+make lint test gate                         # what CI runs: lint, 87 offline tests, quality gate
 cd backend
 python -m evaluation.redteam --live         # attack success rate with real models
 python -m evaluation.chaos --live --runs 2  # fault injection with real models and the ops agent

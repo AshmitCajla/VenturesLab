@@ -5,7 +5,7 @@ VENV    ?= .venv
 BIN     = $(abspath $(VENV))/bin
 
 .DEFAULT_GOAL := help
-.PHONY: help install lint format test cov gate eval redteam chaos slack-check api ui up down prod prod-logs backup dashboards clean
+.PHONY: help install install-locked verify lint format test cov gate eval redteam chaos slack-check api ui up down prod prod-logs backup dashboards clean
 
 help:  ## Show this help
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-12s %s\n", $$1, $$2}'
@@ -14,6 +14,14 @@ install:  ## Create a virtualenv with backend, frontend and dev dependencies
 	$(PY) -m venv $(VENV)
 	$(BIN)/pip install -r $(BACKEND)/requirements-dev.txt -r frontend/requirements.txt
 	$(BIN)/pre-commit install
+
+install-locked:  ## Like install, but with the exact tested versions from requirements.lock.txt
+	$(PY) -m venv $(VENV)
+	$(BIN)/pip install -r requirements.lock.txt
+	$(BIN)/pre-commit install
+
+verify:  ## Everything that works offline: lint, tests, quality gate, fake-model evaluation
+	$(MAKE) lint test gate eval
 
 lint:  ## Lint and check formatting
 	cd $(BACKEND) && $(BIN)/ruff check . ../frontend ../deploy && $(BIN)/ruff format --check . ../frontend ../deploy
